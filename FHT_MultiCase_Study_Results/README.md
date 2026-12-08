@@ -113,19 +113,6 @@ All configurations use **active power measurements only**:
 - **Implementation:** Numba-accelerated Python using \gera_dados_caso.py\
 - **Verification:** All measurements counts validated via \case_prepare()\ function
 
-## Citation
-
-If you use these results in your research, please cite:
-
-\\\ibtex
-@misc{fht_multicase_2024,
-  title={Multi-Case Study of First Hitting Time to Observability Loss in Power System State Estimation},
-  author={},
-  year={2024},
-  note={1.4M Monte Carlo simulations on IEEE 30-bus and IEEE 118-bus systems}
-}
-\\\
-
 ## License
 
 [Specify your license here]
