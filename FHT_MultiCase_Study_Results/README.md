@@ -20,30 +20,6 @@ This repository contains comprehensive results from a **First Hitting Time (FHT)
 | IEEE 118-bus | Conservative High | **11.24 ± 7.15** | 1.70 |
 | IEEE 118-bus | Conservative Low | **12.25 ± 8.14** | 1.70 |
 
-## Repository Structure
-
-\\\
-FHT_MultiCase_Study_Results/
-├── measurement_plans/
-│   └── MEASUREMENT_PLANS_VERIFIED.md    # Detailed measurement configurations
-├── topology_plots/
-│   ├── ieee30_81med_v3_topology.png     # Network visualizations
-│   ├── ieee30_77med_conc_v3_topology.png
-│   ├── ieee30_43med_PSCC_topology.png
-│   ├── ieee118_high_criticality_topology.png
-│   ├── ieee118_low_criticality_topology.png
-│   ├── ieee118_conservative_high_topology.png
-│   └── ieee118_conservative_low_topology.png
-├── figures/
-│   ├── *_pmf_probability.png            # Probability mass functions
-│   ├── *_pmf_count.png                  # Count-based distributions
-│   ├── *_cdf.png                        # Cumulative distributions
-│   ├── comparison_ieee30_cases.png      # Comparative analysis
-│   └── comparison_ieee118_cases.png
-└── reports/
-    └── CONSOLIDATED_RESULTS.md          # Complete analysis report
-\\\
-
 ## Highlights
 
 ### 🎯 7 Test Cases
