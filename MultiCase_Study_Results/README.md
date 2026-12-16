@@ -8,42 +8,6 @@
 
 This repository contains comprehensive results from a **First Hitting Time (FHT)** multi-case study analyzing observability robustness in power system state estimation. FHT measures how many Measurement Unit Errors (MUEs) occur before the first loss of observability, providing a quantitative metric for system resilience.
 
-### Key Results
-
-| System | Config | Mean FHT | Redundancy |
-|--------|--------|----------|------------|
-| IEEE 30-bus | 81 meas. (v3) | **32.53 ± 8.14** | 2.70 |
-| IEEE 30-bus | 77 meas. (conc. v3) | **21.42 ± 8.79** | 2.57 |
-| IEEE 30-bus | 43 meas. (PSCC) | **10.47 ± 6.17** | 1.43 |
-| IEEE 118-bus | High Criticality | **9.47 ± 6.90** | 1.70 |
-| IEEE 118-bus | Low Criticality | **7.97 ± 6.11** | 1.70 |
-| IEEE 118-bus | Conservative High | **11.24 ± 7.15** | 1.70 |
-| IEEE 118-bus | Conservative Low | **12.25 ± 8.14** | 1.70 |
-
-## Repository Structure
-
-\\\
-FHT_MultiCase_Study_Results/
-├── measurement_plans/
-│   └── MEASUREMENT_PLANS_VERIFIED.md    # Detailed measurement configurations
-├── topology_plots/
-│   ├── ieee30_81med_v3_topology.png     # Network visualizations
-│   ├── ieee30_77med_conc_v3_topology.png
-│   ├── ieee30_43med_PSCC_topology.png
-│   ├── ieee118_high_criticality_topology.png
-│   ├── ieee118_low_criticality_topology.png
-│   ├── ieee118_conservative_high_topology.png
-│   └── ieee118_conservative_low_topology.png
-├── figures/
-│   ├── *_pmf_probability.png            # Probability mass functions
-│   ├── *_pmf_count.png                  # Count-based distributions
-│   ├── *_cdf.png                        # Cumulative distributions
-│   ├── comparison_ieee30_cases.png      # Comparative analysis
-│   └── comparison_ieee118_cases.png
-└── reports/
-    └── CONSOLIDATED_RESULTS.md          # Complete analysis report
-\\\
-
 ## Highlights
 
 ### 🎯 7 Test Cases
@@ -113,19 +77,6 @@ All configurations use **active power measurements only**:
 - **Implementation:** Numba-accelerated Python using \gera_dados_caso.py\
 - **Verification:** All measurements counts validated via \case_prepare()\ function
 
-## Citation
-
-If you use these results in your research, please cite:
-
-\\\ibtex
-@misc{fht_multicase_2024,
-  title={Multi-Case Study of First Hitting Time to Observability Loss in Power System State Estimation},
-  author={},
-  year={2024},
-  note={1.4M Monte Carlo simulations on IEEE 30-bus and IEEE 118-bus systems}
-}
-\\\
-
 ## License
 
 [Specify your license here]
@@ -136,4 +87,3 @@ For questions or collaboration opportunities, please open an issue in this repos
 
 ---
 
-**Last Updated:** 2026-12-08

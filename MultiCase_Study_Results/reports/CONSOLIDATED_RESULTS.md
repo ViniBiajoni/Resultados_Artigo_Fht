@@ -144,7 +144,8 @@ This repository contains:
    - Comparison plots (IEEE 30 vs IEEE 118 cases)
    - 300 DPI publication-ready graphics
 
-4. **eports/**
+4. **
+eports/**
    - This consolidated results document
    - JSON files with complete simulation data
 
@@ -156,15 +157,6 @@ This repository contains:
 - **State Estimation:** gera_dados_caso.py framework
 - **Simulation:** 1.4 million Monte Carlo realizations
 - **Graphics:** Matplotlib with article-standard notation
-
----
-
-## Citation
-
-If you use this study in research, please cite:
-
-> Multi-Case Study of First Hitting Time to Observability Loss in Power System State Estimation (2024)
-> IEEE 30-bus and IEEE 118-bus systems, Monte Carlo analysis with 1.4M simulations
 
 ---
 
