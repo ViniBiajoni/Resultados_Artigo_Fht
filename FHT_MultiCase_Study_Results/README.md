@@ -8,18 +8,6 @@
 
 This repository contains comprehensive results from a **First Hitting Time (FHT)** multi-case study analyzing observability robustness in power system state estimation. FHT measures how many Measurement Unit Errors (MUEs) occur before the first loss of observability, providing a quantitative metric for system resilience.
 
-### Key Results
-
-| System | Config | Mean FHT | Redundancy |
-|--------|--------|----------|------------|
-| IEEE 30-bus | 81 meas. (v3) | **32.53 ± 8.14** | 2.70 |
-| IEEE 30-bus | 77 meas. (conc. v3) | **21.42 ± 8.79** | 2.57 |
-| IEEE 30-bus | 43 meas. (PSCC) | **10.47 ± 6.17** | 1.43 |
-| IEEE 118-bus | High Criticality | **9.47 ± 6.90** | 1.70 |
-| IEEE 118-bus | Low Criticality | **7.97 ± 6.11** | 1.70 |
-| IEEE 118-bus | Conservative High | **11.24 ± 7.15** | 1.70 |
-| IEEE 118-bus | Conservative Low | **12.25 ± 8.14** | 1.70 |
-
 ## Highlights
 
 ### 🎯 7 Test Cases
@@ -99,4 +87,3 @@ For questions or collaboration opportunities, please open an issue in this repos
 
 ---
 
-**Last Updated:** 2026-12-08
