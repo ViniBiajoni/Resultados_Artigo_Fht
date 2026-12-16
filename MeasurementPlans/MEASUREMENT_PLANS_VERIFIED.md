@@ -4,13 +4,13 @@
 
 | Case | System | Total | P-flow | P-inj | PMU | Current | Redundancy |
 |------|--------|-------|--------|-------|-----|---------|------------|
-| MS-1 (81 meas., v3) | IEEE 30 | 81 | 54 | 24 | 3 | 0 | 2.70 |
-| MS-2 (77 meas., conc. v3) | IEEE 30 | 77 | 54 | 20 | 3 | 0 | 2.57 |
-| MS-3 (43 meas., PSCC) | IEEE 30 | 43 | 25 | 13 | 2 | 3 | 1.43 |
-| High Criticality | IEEE 118 | 201 | 152 | 46 | 3 | 0 | 1.70 |
-| Low Criticality | IEEE 118 | 201 | 172 | 26 | 3 | 0 | 1.70 |
-| Conservative High | IEEE 118 | 201 | 164 | 34 | 3 | 0 | 1.70 |
-| Conservative Low | IEEE 118 | 201 | 179 | 19 | 3 | 0 | 1.70 |
+| **MS-1** (81 meas., v3) | IEEE 30 | 81 | 54 | 24 | 3 | 0 | 2.70 |
+| **MS-2** (77 meas., conc. v3) | IEEE 30 | 77 | 54 | 20 | 3 | 0 | 2.57 |
+| **MS-3** (43 meas., PSCC) | IEEE 30 | 43 | 25 | 13 | 2 | 3 | 1.43 |
+| **MS-4** (High Criticality) | IEEE 118 | 201 | 152 | 46 | 3 | 0 | 1.70 |
+| **MS-5** (Low Criticality) | IEEE 118 | 201 | 172 | 26 | 3 | 0 | 1.70 |
+| **MS-6** (Conservative High) | IEEE 118 | 201 | 164 | 34 | 3 | 0 | 1.70 |
+| **MS-7** (Conservative Low) | IEEE 118 | 201 | 179 | 19 | 3 | 0 | 1.70 |
 
 ## Measurement Types (from gera_dados_caso.py)
 
@@ -42,30 +42,19 @@
 
 **Common:** All 4 cases have 201 measurements, 3 PMUs (buses 5, 38, 65), redundancy 1.70
 
-### High Criticality
+### MS-4 (High Criticality)
 - **Composition:** 152 P-flow + 46 P-inj + 3 PMU = **201 total**
 - **Strategy:** More P-inj (46), fewer P-flow (152)
 
-### Low Criticality
+### MS-5 (Low Criticality)
 - **Composition:** 172 P-flow + 26 P-inj + 3 PMU = **201 total**
 - **Strategy:** More P-flow (172), fewer P-inj (26)
 
-### Conservative High Criticality
+### MS-6 (Conservative High Criticality)
 - **Composition:** 164 P-flow + 34 P-inj + 3 PMU = **201 total**
 - **Strategy:** Balanced approach with safety margin
 
-### Conservative Low Criticality
+### MS-7 (Conservative Low Criticality)
 - **Composition:** 179 P-flow + 19 P-inj + 3 PMU = **201 total**
 - **Strategy:** Maximum P-flow (179), minimum P-inj (19)
 
-## Key Findings
-
-1. **IEEE 30 v3 cases:** Unique feature of 3 PMUs forming C2 critical set
-2. **IEEE 30 PSCC:** Only case with current measurements (3)
-3. **IEEE 118:** All cases maintain exact 201 measurements, vary P-flow/P-inj ratio
-4. **PMU locations (IEEE 118):** Buses 5, 38, 65 (consistent across all 4 cases)
-5. **No reactive power (Q) measurements** - all measurements are active power or angles
-
-**Verification method:** Direct count from measurement files using Python + validation with case_prepare()
-
-**All totals verified:** File count = case_prepare() count for all 7 cases

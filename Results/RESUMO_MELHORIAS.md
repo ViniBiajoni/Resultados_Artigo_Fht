@@ -1,288 +1,292 @@
-﻿# Resumo das Melhorias - Gráficos FHT Refinados
+﻿# Refined Graphics Specifications - FHT Distribution Plots
 
-**Data:** 2026-12-14 18:15  
-**Pasta de saída:** \graficos_multicasos_refinado/\
+**Date:** 2026-12-14 18:15  
+**Output folder:** `graphics_refined/`
 
 ---
 
-## ✅ Especificações Implementadas
+## ✅ Implemented Specifications
 
-### 1. ✓ Mesma Escala Vertical (Y) por Tipo
+### 1. ✓ Unified Vertical Scale (Y-Axis) by Type
 
 **IEEE 30-Bus:**
-- max_y = **11,956** (mesmo para todos os 3 casos)
+- max_y = **11,956** (identical for all 3 cases)
 - max_x = **51**
 - x_step = **5**
 
 **IEEE 118-Bus:**
-- max_y = **21,691** (mesmo para todos os 4 casos)
+- max_y = **21,691** (identical for all 4 cases)
 - max_x = **57**
 - x_step = **5**
 
-**Resultado:** Gráficos do mesmo tipo agora podem ser comparados visualmente lado a lado com escalas idênticas.
+**Result:** Plots of the same type can now be compared visually side-by-side with identical scales.
 
 ---
 
-### 2. ✓ Eixo X: Mesmo Passo, Iniciando em 1
+### 2. ✓ X-Axis: Uniform Step, Starting at 1
 
-**PMF (barras):**
-- Eixo X começa em **1** (não em 0)
-- Passo uniforme: **5** para ambos os tipos
+**PMF (bar charts):**
+- X-axis starts at **1** (not 0)
+- Uniform step: **5** for both types
 - Ticks: 1, 6, 11, 16, 21, 26, ...
 
-**CDF (linhas):**
-- Eixo X começa em **0** (mantido para incluir CDF(0) = 0)
-- Continuum natural da função acumulada
+**CDF (line plots):**
+- X-axis starts at **0** (maintained to include CDF(0) = 0)
+- Natural continuity of cumulative function
 
 ---
 
-### 3. ✓ SEM Títulos
+### 3. ✓ NO Titles
 
-**Antes:**
-\\\
+**Before:**
+```
 "PMF - ieee30_81med_v3"
 "(81 measurements, R=2.70, 100,000 simulations)"
-\\\
+```
 
-**Depois:**
-- **Nenhum título** nos gráficos
-- Apenas labels dos eixos
-
----
-
-### 4. ✓ SEM Moldura Completa
-
-**Removidos:**
-- \spines['top']\ → invisible
-- \spines['right']\ → invisible
-
-**Mantidos:**
-- \spines['bottom']\ → visible (eixo X)
-- \spines['left']\ → visible (eixo Y)
-
-**Resultado:** Aparência limpa, foco nos dados.
+**After:**
+- **No titles** on plots
+- Only axis labels
 
 ---
 
-### 5. ✓ CDF Comparativo: Símbolos Diferentes
+### 4. ✓ NO Complete Frame
+
+**Removed:**
+- `spines['top']` → invisible
+- `spines['right']` → invisible
+
+**Maintained:**
+- `spines['bottom']` → visible (X-axis)
+- `spines['left']` → visible (Y-axis)
+
+**Result:** Clean appearance, focus on data.
+
+---
+
+### 5. ✓ Comparative CDF: Different Symbols
 
 **IEEE 30-Bus:**
-- 🔵 Círculo (**○**) → MS-1 (81 med., v3)
-- 🔺 Triângulo up (**△**) → MS-2 (77 med., conc. v3)
-- 🔲 Quadrado (**□**) → MS-3 (43 med., PSCC)
+- 🔵 Circle (**○**) → MS-1 (81 meas., v3)
+- 🔺 Triangle Up (**△**) → MS-2 (77 meas., conc. v3)
+- 🔲 Square (**□**) → MS-3 (43 meas., PSCC)
 
 **IEEE 118-Bus:**
-- 🔵 Círculo (**○**) → High Criticality
-- 🔺 Triângulo up (**△**) → Low Criticality
-- 🔲 Quadrado (**□**) → Conservative High
-- 🔶 Diamante (**◇**) → Conservative Low
+- 🔵 Circle (**○**) → MS-4 (High Criticality)
+- 🔺 Triangle Up (**△**) → MS-5 (Low Criticality)
+- 🔲 Square (**□**) → MS-6 (Conservative High)
+- 🔶 Diamond (**◇**) → MS-7 (Conservative Low)
 
-**Implementação:**
-\\\python
-SIMBOLOS_CDF = {
-    'ieee30_81med_v3': ('o', 'circle'),
-    'ieee30_77med_conc_v3': ('^', 'triangle up'),
-    'ieee30_43med_PSCC': ('s', 'square'),
-    'ieee118_high_criticality': ('o', 'circle'),
-    'ieee118_low_criticality': ('^', 'triangle up'),
-    'ieee118_conservative_high_criticality': ('s', 'square'),
-    'ieee118_conservative_low_criticality': ('D', 'diamond'),
+**Implementation:**
+```python
+SYMBOLS_CDF = {
+    'ieee30_81med_v3': ('o', 'circle'),           # MS-1
+    'ieee30_77med_conc_v3': ('^', 'triangle up'), # MS-2
+    'ieee30_43med_PSCC': ('s', 'square'),          # MS-3
+    'ieee118_high_criticality': ('o', 'circle'),   # MS-4
+    'ieee118_low_criticality': ('^', 'triangle up'), # MS-5
+    'ieee118_conservative_high_criticality': ('s', 'square'), # MS-6
+    'ieee118_conservative_low_criticality': ('D', 'diamond'), # MS-7
 }
-\\\
+```
 
 ---
 
-### 6. ✓ CDF Comparativo: SEM Legenda no Gráfico
+### 6. ✓ Comparative CDF: NO Legend on Plot
 
-**Antes:**
-- Legenda dentro do gráfico (canto superior direito)
+**Before:**
+- Legend inside plot (upper right corner)
 
-**Depois:**
-- **Nenhuma legenda** no gráfico
-- Legenda em arquivo separado: \LEGENDA.md\
-
----
-
-### 7. ✓ Fonte Maior no Eixo Y
-
-**Configuração:**
-\\\python
-plt.rcParams['ytick.labelsize'] = 14  # Era 10
-plt.rcParams['xtick.labelsize'] = 12  # Era 10
-plt.rcParams['axes.labelsize'] = 14   # Era 11
-\\\
-
-**Resultado:** Labels do eixo Y mais legíveis para publicação.
+**After:**
+- **No legend** on plot
+- Legend in separate file: `Graph_Legend.md`
 
 ---
 
-## 📊 Arquivos Gerados
+### 7. ✓ Larger Font on Y-Axis
 
-### PMF Individuais (7 casos)
-1. \ieee30_81med_v3_pmf.png\
-2. \ieee30_77med_conc_v3_pmf.png\
-3. \ieee30_43med_PSCC_pmf.png\
-4. \ieee118_high_criticality_pmf.png\
-5. \ieee118_low_criticality_pmf.png\
-6. \ieee118_conservative_high_criticality_pmf.png\
-7. \ieee118_conservative_low_criticality_pmf.png\
+**Configuration:**
+```python
+plt.rcParams['ytick.labelsize'] = 14  # Was 10
+plt.rcParams['xtick.labelsize'] = 12  # Was 10
+plt.rcParams['axes.labelsize'] = 14   # Was 11
+```
 
-### CDF Individuais (7 casos)
-1. \ieee30_81med_v3_cdf.png\
-2. \ieee30_77med_conc_v3_cdf.png\
-3. \ieee30_43med_PSCC_cdf.png\
-4. \ieee118_high_criticality_cdf.png\
-5. \ieee118_low_criticality_cdf.png\
-6. \ieee118_conservative_high_criticality_cdf.png\
-7. \ieee118_conservative_low_criticality_cdf.png\
-
-### CDFs Comparativos (2 arquivos)
-1. \comparison_cdf_ieee30.png\ (3 casos sobrepostos)
-2. \comparison_cdf_ieee118.png\ (4 casos sobrepostos)
-
-### Documentação
-- \LEGENDA.md\ → Mapeamento símbolo → caso + cores
-
-**Total:** **17 arquivos** (14 PNG + 1 MD + 2 comparativos)
+**Result:** Y-axis labels more readable for publication.
 
 ---
 
-## 📐 Especificações Técnicas
+## 📊 Generated Files
 
-### Resolução
+### Individual PMF (7 cases)
+1. `MS-1_PMF.png` (ieee30_81med_v3)
+2. `MS-2_PMF.png` (ieee30_77med_conc_v3)
+3. `MS-3_PMF.png` (ieee30_43med_PSCC)
+4. `MS-4_PMF.png` (ieee118_high_criticality)
+5. `MS-5_PMF.png` (ieee118_low_criticality)
+6. `MS-6_PMF.png` (ieee118_conservative_high_criticality)
+7. `MS-7_PMF.png` (ieee118_conservative_low_criticality)
+
+### Individual CDF (7 cases)
+1. `MS-1_CDF.png` (ieee30_81med_v3)
+2. `MS-2_CDF.png` (ieee30_77med_conc_v3)
+3. `MS-3_CDF.png` (ieee30_43med_PSCC)
+4. `MS-4_CDF.png` (ieee118_high_criticality)
+5. `MS-5_CDF.png` (ieee118_low_criticality)
+6. `MS-6_CDF.png` (ieee118_conservative_high_criticality)
+7. `MS-7_CDF.png` (ieee118_conservative_low_criticality)
+
+### Comparative CDFs (2 files)
+1. `comparison_CDF_IEEE30.png` (3 cases overlaid: MS-1, MS-2, MS-3)
+2. `comparison_CDF_IEEE118.png` (4 cases overlaid: MS-4, MS-5, MS-6, MS-7)
+
+### Documentation
+- `Graph_Legend.md` → Symbol-to-case mapping + colors
+
+**Total:** **17 files** (14 PNG + 1 MD + 2 comparatives)
+
+---
+
+## 📐 Technical Specifications
+
+### Resolution
 - **300 DPI** (publication-ready)
-- Formato: PNG
+- Format: PNG
 
-### Dimensões
-- Largura: 10 polegadas
-- Altura: 6 polegadas
-- Tamanho final: ~3000 x 1800 pixels
+### Dimensions
+- Width: 10 inches
+- Height: 6 inches
+- Final size: ~3000 x 1800 pixels
 
-### Tipografia
+### Typography
 - Font family: Default matplotlib (DejaVu Sans)
-- Tamanhos:
-  - Eixos: **14 pt**
-  - Ticks Y: **14 pt**
-  - Ticks X: **12 pt**
+- Sizes:
+  - Axes labels: **14 pt**
+  - Y-axis ticks: **14 pt**
+  - X-axis ticks: **12 pt**
 
 ### Grid
-- Apenas horizontal (\xis='y'\)
+- Horizontal only (`axis='y'`)
 - Alpha: 0.3
-- Estilo: linha sólida
+- Style: solid line
 
 ---
 
-## 📝 Arquivo LEGENDA.md
+## 📝 Graph_Legend.md File
 
-Contém 3 tabelas:
+Contains 3 tables:
 
-1. **IEEE 30-Bus:** Símbolo → Caso
-2. **IEEE 118-Bus:** Símbolo → Caso
-3. **Cores por Caso:** Caso → Cor Hex
+1. **IEEE 30-Bus:** Symbol → Case ID
+2. **IEEE 118-Bus:** Symbol → Case ID
+3. **Colors by Case:** Case ID → Hex Color
 
-**Uso recomendado:**
-> Incluir conteúdo de LEGENDA.md como tabela no paper/relatório quando mencionar os gráficos CDF comparativos.
-
----
-
-## 🔄 Comparação: Antes vs Depois
-
-| Aspecto | Antes | Depois |
-|---------|-------|--------|
-| **Escala Y** | Independente por caso | Unificada por tipo |
-| **Eixo X (PMF)** | Variável | Fixo, começa em 1 |
-| **Título** | Sim | **Não** |
-| **Moldura** | Completa (4 lados) | Apenas L-shape |
-| **CDF símbolos** | Apenas linhas | **Linhas + símbolos** |
-| **CDF legenda** | Dentro do gráfico | **Arquivo .md** |
-| **Fonte Y** | 10 pt | **14 pt** |
+**Recommended usage:**
+> Include Graph_Legend.md content as a figure caption in paper/report when referencing comparative CDF plots.
 
 ---
 
-## ✅ Checklist de Conformidade
+## 🔄 Comparison: Before vs After
 
-- [x] Mesma escala Y por tipo (IEEE 30 vs IEEE 118)
-- [x] Eixo X: mesmo passo, inicia em 1 (PMF)
-- [x] SEM títulos
-- [x] SEM moldura completa (apenas L-shape)
-- [x] CDF comparativo: símbolos diferentes
-- [x] CDF comparativo: SEM legenda no gráfico
-- [x] Fonte maior no eixo Y (14 pt)
-- [x] Legenda em arquivo .md separado
-- [x] Resolução 300 DPI
-- [x] Grid apenas horizontal
+| Aspect | Before | After |
+|--------|--------|-------|
+| **Y-scale** | Independent per case | Unified by type |
+| **X-axis (PMF)** | Variable | Fixed, starts at 1 |
+| **Title** | Yes | **No** |
+| **Frame** | Complete (4 sides) | L-shape only |
+| **CDF symbols** | Lines only | **Lines + markers** |
+| **CDF legend** | Inside plot | **Separate .md file** |
+| **Y-axis font** | 10 pt | **14 pt** |
 
 ---
 
-## 📂 Estrutura de Pastas
+## ✅ Conformance Checklist
 
-\\\
-Testes_Fht/
-├── graficos_multicasos_refinado/          ← NOVA PASTA
-│   ├── ieee30_81med_v3_pmf.png
-│   ├── ieee30_81med_v3_cdf.png
-│   ├── ieee30_77med_conc_v3_pmf.png
-│   ├── ieee30_77med_conc_v3_cdf.png
-│   ├── ieee30_43med_PSCC_pmf.png
-│   ├── ieee30_43med_PSCC_cdf.png
-│   ├── ieee118_high_criticality_pmf.png
-│   ├── ieee118_high_criticality_cdf.png
-│   ├── ieee118_low_criticality_pmf.png
-│   ├── ieee118_low_criticality_cdf.png
-│   ├── ieee118_conservative_high_criticality_pmf.png
-│   ├── ieee118_conservative_high_criticality_cdf.png
-│   ├── ieee118_conservative_low_criticality_pmf.png
-│   ├── ieee118_conservative_low_criticality_cdf.png
-│   ├── comparison_cdf_ieee30.png
-│   ├── comparison_cdf_ieee118.png
-│   └── LEGENDA.md                         ← Mapeamento símbolo → caso
+- [x] Unified Y-scale by type (IEEE 30 vs IEEE 118)
+- [x] X-axis: uniform step, starts at 1 (PMF)
+- [x] NO titles
+- [x] NO complete frame (L-shape only)
+- [x] Comparative CDF: different symbols
+- [x] Comparative CDF: NO legend on plot
+- [x] Larger font on Y-axis (14 pt)
+- [x] Legend in separate .md file
+- [x] 300 DPI resolution
+- [x] Horizontal grid only
+
+---
+
+## 📂 Folder Structure
+
+```
+Resultados_Artigo_Fht/
+├── Results/
+│   ├── MS-1_PMF.png
+│   ├── MS-1_CDF.png
+│   ├── MS-2_PMF.png
+│   ├── MS-2_CDF.png
+│   ├── MS-3_PMF.png
+│   ├── MS-3_CDF.png
+│   ├── MS-4_PMF.png
+│   ├── MS-4_CDF.png
+│   ├── MS-5_PMF.png
+│   ├── MS-5_CDF.png
+│   ├── MS-6_PMF.png
+│   ├── MS-6_CDF.png
+│   ├── MS-7_PMF.png
+│   ├── MS-7_CDF.png
+│   ├── comparison_CDF_IEEE30.png
+│   ├── comparison_CDF_IEEE118.png
+│   └── Graph_Legend.md
 │
-└── graficos_multicasos_versao_artigo/     ← PASTA ANTIGA (manter para referência)
-\\\
+└── MultiCase_Study_Results/
+    └── topology_plots/
+        ├── MS-1_topology.png
+        ├── MS-2_topology.png
+        ├── ...
+```
 
 ---
 
-## 🎨 Paleta de Cores
+## 🎨 Color Palette
 
-| Caso | Nome Curto | Cor | Hex |
-|------|------------|-----|-----|
-| MS-1 | 81 med. v3 | Azul claro | #6BAED6 |
-| MS-2 | 77 med. conc. v3 | Laranja | #FD8D3C |
-| MS-3 | 43 med. PSCC | Verde | #74C476 |
-| IEEE 118 High | High crit. | Vermelho | #FC4E2A |
-| IEEE 118 Low | Low crit. | Roxo | #9E9AC8 |
-| IEEE 118 Cons. High | Cons. high | Marrom | #A1887F |
-| IEEE 118 Cons. Low | Cons. low | Rosa | #EC407A |
-
----
-
-## 🚀 Como Usar
-
-### Para Paper/Artigo
-1. Use gráficos individuais (PMF ou CDF) de \graficos_multicasos_refinado/\
-2. Cite cores/símbolos usando tabela de \LEGENDA.md\
-3. Exemplo de citação:
-   > "Figure 3 shows the CDF comparison for IEEE 30-bus cases. Circle (○) represents MS-1 (81 measurements), triangle up (△) represents MS-2 (77 measurements), and square (□) represents MS-3 (43 measurements). See Table 1 for complete legend."
-
-### Para Apresentação
-1. Use gráficos comparativos: \comparison_cdf_ieee30.png\ ou \comparison_cdf_ieee118.png\
-2. Adicione slide com tabela de \LEGENDA.md\
-3. Destaque símbolos com laser pointer
+| Case ID | Color (Hex) | RGB |
+|---------|-------------|-----|
+| MS-1 | #6BAED6 | Light Blue |
+| MS-2 | #FD8D3C | Orange |
+| MS-3 | #74C476 | Green |
+| MS-4 | #FC4E2A | Red |
+| MS-5 | #9E9AC8 | Purple |
+| MS-6 | #A1887F | Brown |
+| MS-7 | #EC407A | Pink |
 
 ---
 
-## 📧 Script de Geração
+## 🚀 Usage Guide
 
-**Arquivo:** \gerar_graficos_refinados.py\
+### For Papers/Articles
+1. Use individual plots (PMF or CDF) from `Results/`
+2. Cite colors/symbols using `Graph_Legend.md` table
+3. Example caption:
+   > "Figure X: First Hitting Time (FHT) cumulative distribution function (CDF) for IEEE 30-bus systems. Circle (○) represents MS-1 (81 measurements, redundancy 2.70), triangle up (△) represents MS-2 (77 measurements, redundancy 2.57), and square (□) represents MS-3 (43 measurements, redundancy 1.43). See Graph Legend for complete case mapping."
 
-**Executar novamente:**
-\\\ash
-python gerar_graficos_refinados.py
-\\\
-
-**Tempo de execução:** ~30 segundos
+### For Presentations
+1. Use comparative plots: `comparison_CDF_IEEE30.png` or `comparison_CDF_IEEE118.png`
+2. Add slide with table from `Graph_Legend.md`
+3. Highlight symbols with laser pointer
 
 ---
 
-**Gerado em:** 2026-12-14 18:15:52  
-**Status:** ✅ Todas as especificações implementadas
+## 📧 Generation Script
+
+**File:** `generate_refined_graphics.py`
+
+**Run again:**
+```bash
+python generate_refined_graphics.py
+```
+
+**Execution time:** ~30 seconds
+
+---
+
+**Generated:** 2026-12-14 18:15:52  
+**Status:** ✅ All specifications implemented
