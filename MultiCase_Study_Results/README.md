@@ -1,6 +1,5 @@
 ﻿# FHT Multi-Case Study Results
 
-[![Simulations](https://img.shields.io/badge/simulations-1.4M-blue)]()
 [![Systems](https://img.shields.io/badge/systems-IEEE%2030%20%26%20118-green)]()
 [![Cases](https://img.shields.io/badge/cases-7-orange)]()
 
@@ -14,20 +13,9 @@ This repository contains comprehensive results from a **First Hitting Time (FHT)
 - 3 IEEE 30-bus configurations (varying redundancy: 1.43 - 2.70)
 - 4 IEEE 118-bus configurations (varying P-flow/P-inj strategies)
 
-### 🔬 1.4 Million Simulations
+### 🔬 Simulations
 - 100,000 simulations per IEEE 30-bus case
 - 200,000 simulations per IEEE 118-bus case
-
-### 📊 Publication-Ready Graphics
-- Probability mass functions (normalized + count versions)
-- Cumulative distribution functions
-- Network topology plots with measurement type visualization
-- 300 DPI resolution, article-standard notation
-
-### ✅ Verified Measurement Plans
-- Python-verified measurement counts using \case_prepare()\
-- No reactive power measurements (active power only)
-- PMU locations validated by direct file parsing
 
 ## Key Findings
 
@@ -53,8 +41,7 @@ All configurations use **active power measurements only**:
 
 ### View Results
 1. Read [CONSOLIDATED_RESULTS.md](reports/CONSOLIDATED_RESULTS.md) for complete analysis
-2. View [MEASUREMENT_PLANS_VERIFIED.md](measurement_plans/MEASUREMENT_PLANS_VERIFIED.md) for configuration details
-3. Explore topology plots in \	opology_plots/\ to see measurement placement
+2. Explore topology plots in \	opology_plots/\ to see measurement placement
 4. Review statistical distributions in \igures/\
 
 ### Graphics Legend
@@ -69,17 +56,6 @@ All configurations use **active power measurements only**:
 - X-axis: Number of MUEs until first loss of observability (N_FHT)
 - Y-axis: Probability (PMF) or Cumulative probability (CDF)
 
-## Methodology
-
-- **MUE Model:** Uniform random failures with independence assumption
-- **Observability Test:** Rank-based Jacobian analysis
-- **Stopping Condition:** First loss of observability
-- **Implementation:** Numba-accelerated Python using \gera_dados_caso.py\
-- **Verification:** All measurements counts validated via \case_prepare()\ function
-
-## License
-
-[Specify your license here]
 
 ## Contact
 

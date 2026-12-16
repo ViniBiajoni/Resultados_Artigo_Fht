@@ -23,17 +23,17 @@
 
 ## IEEE 30-Bus Details
 
-### MS-1 (81 meas., v3)
+### MS-1 
 - **Composition:** 54 P-flow + 24 P-inj + 3 PMU = **81 total**
 - **PMUs:** Buses 3, 15, 16 (C2 critical set)
 - **Features:** Highest redundancy (2.70), 3 PMUs form C2
 
-### MS-2 (77 meas., conc. v3)
+### MS-2 
 - **Composition:** 54 P-flow + 20 P-inj + 3 PMU = **77 total**
 - **PMUs:** Buses 3, 15, 16 (C2 critical set)
 - **Features:** Concentrated strategy, redundancy 2.57
 
-### MS-3 (43 meas., PSCC)
+### MS-3 
 - **Composition:** 25 P-flow + 13 P-inj + 2 PMU + 3 Current = **43 total**
 - **PMUs:** 2 buses
 - **Features:** Low redundancy (1.43), includes 3 current measurements
@@ -42,19 +42,19 @@
 
 **Common:** All 4 cases have 201 measurements, 3 PMUs (buses 5, 38, 65), redundancy 1.70
 
-### MS-4 (High Criticality)
+### MS-4 
 - **Composition:** 152 P-flow + 46 P-inj + 3 PMU = **201 total**
 - **Strategy:** More P-inj (46), fewer P-flow (152)
 
-### MS-5 (Low Criticality)
+### MS-5 
 - **Composition:** 172 P-flow + 26 P-inj + 3 PMU = **201 total**
 - **Strategy:** More P-flow (172), fewer P-inj (26)
 
-### MS-6 (Conservative High Criticality)
+### MS-6 
 - **Composition:** 164 P-flow + 34 P-inj + 3 PMU = **201 total**
 - **Strategy:** Balanced approach with safety margin
 
-### MS-7 (Conservative Low Criticality)
+### MS-7 
 - **Composition:** 179 P-flow + 19 P-inj + 3 PMU = **201 total**
 - **Strategy:** Maximum P-flow (179), minimum P-inj (19)
 

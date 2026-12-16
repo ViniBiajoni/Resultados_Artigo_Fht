@@ -125,43 +125,8 @@ All 4 cases share:
 - PMU detection: Direct file parsing with format validation
 - Statistical convergence: Standard errors < 3% of mean for all cases
 
----
-
-## Deliverables
-
-This repository contains:
-
-1. **measurement_plans/**
-   - MEASUREMENT_PLANS_VERIFIED.md - Detailed composition of all 7 plans
-
-2. **	opology_plots/**
-   - 7 network topology visualizations with measurement type overlays
-   - Color coding: Red (PMU), Orange (P-inj), Green (P-flow), Gray (no meas.)
-
-3. **igures/**
-   - Probability Mass Functions (PMF) - normalized and count versions
-   - Cumulative Distribution Functions (CDF) starting from origin
-   - Comparison plots (IEEE 30 vs IEEE 118 cases)
-   - 300 DPI publication-ready graphics
-
-4. **
-eports/**
-   - This consolidated results document
-   - JSON files with complete simulation data
-
----
-
-## References
-
-- **Power Systems:** Matpower case files (IEEE 30-bus, IEEE 118-bus)
-- **State Estimation:** gera_dados_caso.py framework
-- **Simulation:** 1.4 million Monte Carlo realizations
-- **Graphics:** Matplotlib with article-standard notation
-
----
-
 ## Contact
 
 For questions about measurement plans, simulation methodology, or result interpretation, please open an issue in this repository.
 
-**Generated:** 2026-12-08 18:34
+
